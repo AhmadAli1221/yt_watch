@@ -1,0 +1,57 @@
+<div class="ytwatch-progress-container mb-4 p-3 bg-light border rounded" data-requiredtime="{{requiredtime}}">
+    <div class="d-flex justify-content-between align-items-center">
+        
+        <div class="font-weight-bold">
+            <strong id="ytwatch-attempt-text">{{attempttext}}</strong>
+        </div>
+        
+        <div id="ytwatch-timer-wrapper" class="text-right">
+            {{#iscompleted}}
+                <span class="badge badge-success text-bg-success" style="font-size: 1rem;">{{#str}} completed, mod_ytwatch {{/str}}</span>
+            {{/iscompleted}}
+            {{^iscompleted}}
+                <strong>{{#str}} timeremaining, mod_ytwatch {{/str}}</strong> 
+                <span id="ytwatch-timer" class="badge badge-primary text-bg-primary" style="font-size: 1rem;">{{timeleft}}s</span>
+            {{/iscompleted}}
+        </div>
+    </div>
+</div>
+
+<div id="ytwatch-media-container" class="ytwatch-media-container" data-startat="{{startat}}" data-totalwatched="{{totalwatched}}" data-maxattempts="{{maxattempts}}" data-currentattempt="{{currentattempt}}" style="position: relative; width: 100%; padding-bottom: 56.25%; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    
+    {{#iscompleted}}
+        <div style="color:white; padding:40px; text-align:center; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:100%;">
+            <div style="width: 80px; height: 80px; background: #28a745; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            </div>
+            <h2>Activity Completed</h2>
+            <p>You have successfully finished this video.</p>
+        </div>
+    {{/iscompleted}}
+
+    {{^iscompleted}}
+        <button id="ytwatch-fullscreen-btn" style="position: absolute; top: 10px; right: 10px; z-index: 9999; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px; border-radius: 4px; cursor: pointer; transition: 0.2s;">
+            ⛶ Fullscreen
+        </button>
+
+        <div id="master-play-overlay" style="position: absolute; top:0; left:0; width:100%; height:100%; cursor: pointer; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.8); z-index: 1000;">
+            <div style="text-align:center; color:white;">
+                <div style="width: 80px; height: 80px; background: rgba(255,0,0,0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <h3>Click to Start / Resume</h3>
+            </div>
+        </div>
+
+        {{#isyoutube}}
+            <div id="ytplayer" data-videoid="{{videoid}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+        {{/isyoutube}}
+
+        {{#islocal}}
+            <video id="localplayer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;" playsinline preload="auto">
+                <source src="{{videourl}}" type="video/mp4">
+            </video>
+        {{/islocal}}
+    {{/iscompleted}}
+
+</div>
